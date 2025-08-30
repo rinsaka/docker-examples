@@ -2,46 +2,38 @@
 - 2025/08/27
 
 ## web01Nginx
-- Project1
-- とりあえず Nginx を
+- [Nginx 単体の Web サーバ](web01Nginx/Readme.md)
 
 ## web02Apache
-- Project2
-- とりあえず Apache を
+- [Apache 単体の Web サーバ](web02Apache/Readme.md)
 
 ## web03Apache
-- Project3
-- それぞれ別のサービスを提供する
+- [Apache でバーチャルホストを起動する](web03Apache/Readme.md)
   - http://localhost/
   - http://localhost:8000/
   - http://localhost:9000/
 
 ## web04NginxApache
-- Project5
-- Nginxでリバースプロキシ
+- [Nginx のリバースプロキシ，および Apache のバーチャルホストの組合せで /site-a/ と /site-b/ を運用する](web04NginxApache/Readme.md)
 - WebサーバはApacheのコンテナ，バーチャルホストを3個
   - http://localhost/site-a/    -> apache:8000へ
   - http://localhost/site-b/    -> apache:9000へ
   - http://localhost/  (上記以外) -> apache:7000へ
 
 ## web05NginxApache
-- project6
-- Nginx でリバースプロキシ
-- WebサーバはApacheのコンテナを複数個
+- [Nginx のリバースプロキシ，および複数の Apache コンテナの組合せで /site-a/ と /site-b/ を運用する](web05NginxApache/Readme.md)
   - http://localhost/site-a/    -> apache:8000へ
   - http://localhost/site-b/    -> apache:9000へ
   - http://localhost/  (上記以外) -> apache:7000へ
 
 ## web06Nginx
-- Project7
-- Nginx でリバースプロキシ
-- Web サーバも Nginx のコンテナを複数個
+- [Nginx のリバースプロキシ，および複数の Nginx コンテナの組合せで /site-a/ と /site-b/ を運用する](web06Nginx/Readme.md)
   - http://localhost/site-a/    -> nginx:8000へ
   - http://localhost/site-b/    -> nginx:9000へ
   - http://localhost/  (上記以外) -> nginx:7000へ
 
 ## web07ApachePHP
-- Apache と PHP
+- [Apache と PHP](web07ApachePHP/Readme.md)
 - php:8.2-apache
   - 特徴: Apacheが組み込まれているため、すぐにWebサーバとして利用可能。
   - 用途: シンプルなPHPアプリケーション、学習用途、LAMPスタックの構築。
@@ -49,7 +41,7 @@
 
 
 ## web08NginxPHP
-- Nginx と PHP
+- [Nginx と PHP](web08NginxPHP/Readme.md)
 - php:8.2-fpm
   - 特徴: PHP-FPM（FastCGI Process Manager）を使用。Nginxと組み合わせるのが一般的。
   - 用途: 高速なレスポンスが求められる本番環境、Nginxとの連携。
