@@ -1,0 +1,25 @@
+services:
+  apache:
+    image: httpd:latest
+    container_name: apache4
+    expose:   # port でも動作するが，https://localhost:8000/ とかでも繋がってしまうので，exposeを使うべき
+      - "7000:7000"
+      - "8000:8000"
+      - "9000:9000"
+    volumes:
+      - ./apache/conf/httpd.conf:/usr/local/apache2/conf/httpd.conf
+      - ./web/html7000:/usr/local/apache2/htdocs7000/
+      - ./web/html8000:/usr/local/apache2/htdocs8000/
+      - ./web/html9000:/usr/local/apache2/htdocs9000/
+      - ./web/logs/apache:/usr/local/apache2/logs/
+
+  nginx:
+    image: nginx:latest
+    container_name: nginx4
+    ports:
+      - "80:80"
+    depends_on:
+      - apache
+    volumes:
+      - ./nginx/conf.d/default.conf:/etc/nginx/conf.d/default.conf
+      - ./web/logs/nginx:/var/log/nginx

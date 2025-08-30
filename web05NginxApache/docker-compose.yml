@@ -1,0 +1,43 @@
+services:
+  apache5-7000:
+    image: httpd:latest
+    container_name: apache5-7000
+    expose:
+      - "7000:7000"
+    volumes:
+      - ./apache/conf/httpd7000.conf:/usr/local/apache2/conf/httpd.conf
+      - ./web/html7000:/usr/local/apache2/htdocs7000/
+      - ./web/logs/apache7000:/usr/local/apache2/logs/
+
+  apache5-8000:
+    image: httpd:latest
+    container_name: apache5-8000
+    expose:
+      - "8000:8000"
+    volumes:
+      - ./apache/conf/httpd8000.conf:/usr/local/apache2/conf/httpd.conf
+      - ./web/html8000:/usr/local/apache2/htdocs8000/
+      - ./web/logs/apache8000:/usr/local/apache2/logs/
+
+  apache5-9000:
+    image: httpd:latest
+    container_name: apache5-9000
+    expose:
+      - "9000:9000"
+    volumes:
+      - ./apache/conf/httpd9000.conf:/usr/local/apache2/conf/httpd.conf
+      - ./web/html9000:/usr/local/apache2/htdocs9000/
+      - ./web/logs/apache9000:/usr/local/apache2/logs/
+
+  nginx:
+    image: nginx:latest
+    container_name: nginx5
+    ports:
+      - "80:80"
+    depends_on:
+      - apache5-7000
+      - apache5-8000
+      - apache5-9000
+    volumes:
+      - ./nginx/conf.d/default.conf:/etc/nginx/conf.d/default.conf
+      - ./web/logs/nginx:/var/log/nginx

@@ -1,0 +1,2 @@
+USE commentsDB;
+SHOW tables;

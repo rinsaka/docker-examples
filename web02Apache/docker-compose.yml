@@ -1,0 +1,10 @@
+services:
+  apache:
+    image: httpd:latest
+    container_name: apache2
+    ports:
+      - "80:80"
+    volumes:
+      - ./apache/conf/httpd.conf:/usr/local/apache2/conf/httpd.conf
+      - ./web/html:/usr/local/apache2/htdocs/
+      - ./web/logs:/usr/local/apache2/logs/

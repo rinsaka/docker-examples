@@ -1,0 +1,7 @@
+USE commentsDB;
+CREATE TABLE IF NOT EXISTS comments (
+        id INT UNSIGNED AUTO_INCREMENT NOT NULL PRIMARY KEY,
+        title VARCHAR(20),
+        body VARCHAR(140)
+    )
+    ENGINE=InnoDB CHARACTER SET utf8mb4;

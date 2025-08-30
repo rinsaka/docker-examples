@@ -1,0 +1,23 @@
+services:
+
+  mysql:
+    build:
+      context: .
+      dockerfile: ./mysql/Dockerfile
+      args:
+        IMAGE: ${MYSQL_IMAGE}
+    container_name: mysql9
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    volumes:
+      - ./mysql/my.cnf:/etc/mysql/conf.d/my.cnf
+      - mysqlvolume:/var/lib/mysql
+      - ./mysql/script:/docker-entrypoint-initdb.d
+      - ./mysql/sql:/sql
+    ports:
+      - 3306:3306
+
+volumes:
+  mysqlvolume:

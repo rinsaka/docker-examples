@@ -1,0 +1,2 @@
+USE commentsDB;
+DESC comments;

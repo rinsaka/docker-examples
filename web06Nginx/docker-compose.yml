@@ -1,0 +1,43 @@
+services:
+  nginx6_7000:
+    image: nginx:latest
+    container_name: nginx6_7000
+    expose:
+      - "7000:7000"
+    volumes:
+      - ./nginx/conf.d/default7000.conf:/etc/nginx/conf.d/default.conf
+      - ./web/html7000:/usr/share/nginx/html
+      - ./web/logs/nginx7000:/var/log/nginx
+
+  nginx6_8000:
+    image: nginx:latest
+    container_name: nginx6_8000
+    expose:
+      - "8000:8000"
+    volumes:
+      - ./nginx/conf.d/default8000.conf:/etc/nginx/conf.d/default.conf
+      - ./web/html8000:/usr/share/nginx/html
+      - ./web/logs/nginx8000:/var/log/nginx
+
+  nginx6_9000:
+    image: nginx:latest
+    container_name: nginx6_9000
+    expose:
+      - "9000:9000"
+    volumes:
+      - ./nginx/conf.d/default9000.conf:/etc/nginx/conf.d/default.conf
+      - ./web/html9000:/usr/share/nginx/html
+      - ./web/logs/nginx9000:/var/log/nginx
+
+  nginx:
+    image: nginx:latest
+    container_name: nginx6
+    ports:
+      - "80:80"
+    depends_on:
+      - nginx6_7000
+      - nginx6_8000
+      - nginx6_9000
+    volumes:
+      - ./nginx/conf.d/defaultRevProxy.conf:/etc/nginx/conf.d/default.conf
+      - ./web/logs/nginx:/var/log/nginx
