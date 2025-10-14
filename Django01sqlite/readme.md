@@ -1,6 +1,6 @@
 # Django01sqlite
 ## 概要
-Docker+Django+Nginx+SQLite+Gunicornで環境を構築する。
+Docker+Django+Nginx+SQLite+Gunicornで環境を構築する．
 
 ## Django のプロジェクトを git clone する
 - Django プロジェクトは django/code/ 以下に設置するようにディレクトリ名を変更する
@@ -38,7 +38,7 @@ python manage.py loaddata comments/fixtures/comments-data.json
 - 接続
   - http://localhost/
 
-- ソースの変更後はその都度再起動が必要です。
+- ソースの変更後はその都度再起動が必要です．
 ```
 docker compose restart python_app      <<-- docker-compose.yml のサービス名
 docker container restart python_app_01  <<-- コンテナ名

@@ -1,6 +1,6 @@
 # Django02MySQL
 ## 概要
-Docker+Django+Nginx+MySQL+Gunicornで環境を構築する。
+Docker+Django+Nginx+MySQL+Gunicornで環境を構築する．
 
 
 ## 準備
@@ -75,4 +75,3 @@ python manage.py loaddata comments/fixtures/comments-data.json
 
 - 接続
   - http://localhost/
-

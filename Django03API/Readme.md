@@ -87,7 +87,7 @@ DJANGO_USE_HTTPS=False
 ```
 
 ## コンテナの起動
-- 起動後、pip install などにそこそこ時間がかかるので、Docker Desktop などで状況を確認すると良い
+- 起動後，pip install などにそこそこ時間がかかるので，Docker Desktop などで状況を確認すると良い
 ```
 docker compose up -d
 ```
