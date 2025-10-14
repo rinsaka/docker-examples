@@ -63,8 +63,15 @@
 
 ## Django01sqlite
 - [Django と SQLite](Django01sqlite/Readme.md)
-- Docker+Django+Nginx+SQLite+Gunicornで環境を構築する。
+- Docker+Django+Nginx+SQLite+Gunicornで環境を構築する
 
 ## Django02MySQL
 - [Django と MySQL](Django02MySQL/Readme.md)
-- Docker+Django+Nginx+MySQL+Gunicornで環境を構築する。
+- Docker+Django+Nginx+MySQL+Gunicornで環境を構築する
+
+## Django03API
+- [Django と MySQL](Django03API/Readme.md)
+- Docker+Django+Nginx+MySQL+Gunicornで環境を構築する
+- このとき，Django のプロジェクトは2個動作させる
+- コメント掲示板とそのAPIバージョン
+- ただし，データベースを共有するので，一方のプロジェクトでデータを登録・変更するとそれが他方でもリアルタイムに反映される
