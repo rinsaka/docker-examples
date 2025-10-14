@@ -1,0 +1,41 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: python_mysql_02
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      # MYSQL_DATABASE: ${MYSQL_DATABASE}  # データベースの作成は script で実行
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    volumes:
+      - ./mysql/my.cnf:/etc/mysql/conf.d/my.cnf
+      - mysqlvolume:/var/lib/mysql
+      - ./mysql/script:/docker-entrypoint-initdb.d
+    ports:
+      - 3306:3306
+  python_app:
+    build:
+      context: .
+      dockerfile: ./python/Dockerfile
+    container_name: python_app_02
+    volumes:
+      - ./python/entrypoint.sh:/entrypoint.sh
+      - ./django/code:/code
+    expose:
+      - "8000"
+    command: /bin/sh -c "pip install -r /code/requirements.txt  && chmod +x /entrypoint.sh && /entrypoint.sh"
+  web:
+    image: nginx:1.25.5
+    container_name: python_nginx_02
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d
+      # - ./web/html:/usr/share/nginx/html
+      - ./django/code/comments/static:/static
+      - ./logs/nginx:/var/log/nginx
+    ports:
+      - "80:80"
+    depends_on:
+      - python_app
+
+volumes:
+  mysqlvolume:
