@@ -60,3 +60,7 @@
 メモリ使用量 | 少ない | 多め
 コミュニティとサポート | 活発で成長中 | 長年の実績があり，情報が豊富
 用途の傾向 | 高トラフィックサイト，APIサーバーなど | レガシーシステム，CMS（WordPressなど）
+
+## Django01sqlite
+- [Django と SQLite](Django01sqlite/Readme.md)
+- Docker+Django+Nginx+SQLite+Gunicornで環境を構築する。
