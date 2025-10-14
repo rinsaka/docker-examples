@@ -64,3 +64,7 @@
 ## Django01sqlite
 - [Django と SQLite](Django01sqlite/Readme.md)
 - Docker+Django+Nginx+SQLite+Gunicornで環境を構築する。
+
+## Django02MySQL
+- [Django と MySQL](Django02MySQL/Readme.md)
+- Docker+Django+Nginx+MySQL+Gunicornで環境を構築する。
