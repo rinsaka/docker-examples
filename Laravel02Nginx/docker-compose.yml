@@ -1,0 +1,45 @@
+services:
+  nginx:
+    image: nginx:1.25.5
+    container_name: nginx
+    ports:
+      - 80:80
+    volumes:
+      - ./nginx/conf.d/default.conf:/etc/nginx/conf.d/default.conf
+      - ./laravel/example-laravel-app:/var/www/html
+      - ./logs/nginx:/var/log/nginx
+    depends_on:
+      - app
+
+  app:
+    build:
+      context: .
+      dockerfile: ./php/Dockerfile
+      args:
+          IMAGE: ${PHP_IMAGE}
+    container_name: laravel_php
+    volumes:
+      - ./php/php.ini:/usr/local/etc/php/php.ini
+      - ./laravel/example-laravel-app:/var/www/html
+    depends_on:
+      - mysql
+
+  mysql:
+    build:
+      context: .
+      dockerfile: ./mysql/Dockerfile
+      args:
+          IMAGE: ${MYSQL_IMAGE}
+    container_name: laravel_mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    volumes:
+      - ./mysql/my.cnf:/etc/mysql/conf.d/my.cnf
+      - mysqlvolume:/var/lib/mysql
+      - ./mysql/script:/docker-entrypoint-initdb.d
+    ports:
+      - 3306:3306
+volumes:
+  mysqlvolume:

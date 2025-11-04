@@ -1,0 +1,2 @@
+CREATE DATABASE IF NOT EXISTS `commentsDB`;
+GRANT ALL PRIVILEGES ON `commentsDB`.* TO 'docker-user';
